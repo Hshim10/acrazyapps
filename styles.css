@@ -8,8 +8,9 @@
   --line: rgba(243, 239, 230, 0.12);
   --accent: #ff5a36;
   --accent-soft: rgba(255, 90, 54, 0.16);
-  --leaf: #c4a574;
-  --leaf-soft: rgba(196, 165, 116, 0.18);
+  --ahaaa: #5ec4c8;
+  --ahaaa-ink: #d8e8ea;
+  --ahaaa-soft: rgba(41, 97, 102, 0.35);
   --arcade: #3ec7ff;
   --arcade-soft: rgba(62, 199, 255, 0.14);
   --oops: #2f9e57;
@@ -398,12 +399,20 @@ body {
     linear-gradient(160deg, #101820, #1a0f18 70%);
 }
 
-.app-feature-visual--leaf {
+.app-feature-visual--ahaaa {
   background:
-    radial-gradient(circle at 40% 30%, rgba(196, 165, 116, 0.4), transparent 50%),
-    radial-gradient(circle at 70% 80%, rgba(90, 120, 70, 0.25), transparent 45%),
-    linear-gradient(160deg, #16120e, #0e1210 75%);
+    radial-gradient(circle at 35% 25%, rgba(232, 236, 237, 0.22), transparent 50%),
+    radial-gradient(circle at 75% 70%, rgba(41, 97, 102, 0.55), transparent 48%),
+    linear-gradient(160deg, #121618, #0d1416 75%);
 }
+
+.visual-label--ahaaa {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ahaaa-ink);
+}
+
 
 .app-feature-visual--oops {
   background:
