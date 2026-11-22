@@ -10,6 +10,7 @@ bash scripts/prepare_site.sh
 
 PAGES_REPO="${PAGES_REPO:-https://github.com/Hshim10/R-K8.git}"
 DEPLOY_DIR="$ROOT/.pages-deploy/repo"
+ICONS=(icon-rk8.png icon-ahaaa.png icon-oops.png icon-power.png icon-super-punchy-man.png)
 
 rm -rf "$ROOT/.pages-deploy"
 mkdir -p "$DEPLOY_DIR"
@@ -36,7 +37,6 @@ cp "$ROOT/website/privacy-oops.html" .
 cp "$ROOT/website/privacy-power.html" .
 cp "$ROOT/website/privacy-super-punchy-man.html" .
 
-# Optional leftovers (older pages / i18n).
 for optional in app.js locale-packs.js marketing-i18n.js; do
   if [ -f "$ROOT/website/$optional" ]; then
     cp "$ROOT/website/$optional" .
@@ -52,24 +52,23 @@ if [ -d "$ROOT/website/assets" ]; then
   cp -R "$ROOT/website/assets" assets
 fi
 
-# App icons are required — fail loudly if missing (live HTML 404 was caused by silent skip).
-if [ ! -d "$ROOT/website/images" ]; then
-  echo "ERROR: $ROOT/website/images missing — cannot publish without app icons" >&2
-  exit 1
-fi
-rm -rf images
-cp -R "$ROOT/website/images" images
-for icon in icon-rk8.png icon-ahaaa.png icon-oops.png icon-power.png icon-super-punchy-man.png; do
-  if [ ! -f "images/$icon" ]; then
-    echo "ERROR: deploy missing images/$icon" >&2
+# App icons: REQUIRED at repo root (matches live GitHub "upload" layout) AND images/
+mkdir -p images assets/app-icons
+for icon in "${ICONS[@]}"; do
+  src=""
+  if [ -f "$ROOT/website/$icon" ]; then
+    src="$ROOT/website/$icon"
+  elif [ -f "$ROOT/website/images/$icon" ]; then
+    src="$ROOT/website/images/$icon"
+  else
+    echo "ERROR: missing $icon" >&2
     exit 1
   fi
+  cp -f "$src" "./$icon"
+  cp -f "$src" "images/$icon"
+  cp -f "$src" "assets/app-icons/$icon"
 done
-# Mirror under assets/app-icons as well (backup path)
-mkdir -p assets/app-icons
-cp -f images/icon-*.png assets/app-icons/
 
-# Optional hero art (legacy arcade page).
 if [ -f "$ROOT/website/assets/hero-neon-hall.jpg" ]; then
   cp "$ROOT/website/assets/hero-neon-hall.jpg" ./hero-neon-hall.jpg
 elif [ -f "$ROOT/website/hero-neon-hall.jpg" ]; then
@@ -78,19 +77,33 @@ fi
 
 touch .nojekyll
 
+# Verify HTML points at root icons and files exist
+grep -q 'src="icon-power.png"' index.html
+test -f icon-power.png
+test -f images/icon-power.png
+
 git add -A
 if git diff --staged --quiet; then
   echo "Keine Änderungen — Live-Website ist bereits aktuell."
   exit 0
 fi
 
-git commit -m "Fix studio app icons deploy (images/ + assets/app-icons)"
-git push origin main
+git commit -m "Fix app icon paths for GitHub Pages (root + images/)"
+
+echo "Pushing to $PAGES_REPO ..."
+if ! git push origin main; then
+  echo
+  echo "ERROR: git push failed. Icons are prepared locally in:"
+  echo "  $DEPLOY_DIR"
+  echo "HTML now uses src=\"icon-….png\" (repo root), which already 200 on live if icons were uploaded."
+  echo "Re-run with GitHub auth, or upload updated index.html / support.html / privacy-*.html via GitHub web."
+  exit 1
+fi
 
 echo
 echo "Live-Website aktualisiert:"
 echo "  https://hshim10.github.io/R-K8/"
+echo "  https://hshim10.github.io/R-K8/icon-power.png"
 echo "  https://hshim10.github.io/R-K8/images/icon-power.png"
-echo "  https://hshim10.github.io/R-K8/privacy-power.html"
 echo
-echo "Hinweis: GitHub Pages braucht oft 1–2 Minuten. Danach Cmd+Shift+R im Browser."
+echo "Hard-reload: Cmd+Shift+R"
