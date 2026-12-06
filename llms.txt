@@ -2,11 +2,11 @@
 
 > Unabhängiges iOS-Studio aus Spielberg, Österreich (Hashim Acra). Spiele und Alltags-Apps ohne Tracking, Fortschritt lokal auf dem Gerät.
 
-Website: https://hshim10.github.io/R-K8/
+Website: https://acrazyapps.com/
 Kontakt: acra.hashim@gmail.com
-Impressum: https://hshim10.github.io/R-K8/impressum.html
-Datenschutz (Website): https://hshim10.github.io/R-K8/datenschutz.html
-Support: https://hshim10.github.io/R-K8/support.html
+Impressum: https://acrazyapps.com/impressum.html
+Datenschutz (Website): https://acrazyapps.com/datenschutz.html
+Support: https://acrazyapps.com/support.html
 
 ## Apps
 
@@ -14,31 +14,31 @@ Support: https://hshim10.github.io/R-K8/support.html
 - Genre: Anime-Arcade / Spiel (iOS)
 - Beschreibung: Neon-Arcade-Halle mit Automaten (u. a. Classic, Cole, Flippity Flip, Highway Run), Shop-Etage, Merch und lokalem Fortschritt.
 - App Store: https://apps.apple.com/app/id6782394670
-- Datenschutz: https://hshim10.github.io/R-K8/privacy-policy.html
+- Datenschutz: https://acrazyapps.com/privacy-policy.html
 
 ### Ahaaa!
 - Genre: Wissensbibliothek (iOS)
 - Beschreibung: Ruhige Offline-Bibliothek mit kuratierten Artikeln zu Technik, Natur, Geschichte u. a. Suche, Favoriten, Leseverlauf. Kein Konto.
 - App Store: https://apps.apple.com/app/id6819387399
-- Datenschutz: https://hshim10.github.io/R-K8/privacy-ahaaa.html
+- Datenschutz: https://acrazyapps.com/privacy-ahaaa.html
 
 ### oops!
 - Genre: Vorratsverwaltung / Alltag (iOS)
 - Beschreibung: Lebensmittel und Ablaufdaten lokal verwalten. Optional Foto, Spracheingabe und Erinnerungen. Kein Tracking.
 - App Store: https://apps.apple.com/app/id1591883953
-- Datenschutz: https://hshim10.github.io/R-K8/privacy-oops.html
+- Datenschutz: https://acrazyapps.com/privacy-oops.html
 
 ### Power!
 - Genre: Gesundheit (iOS)
 - Status: Bald erhältlich
 - Beschreibung: Offline-Gesundheits-App für Mahlzeiten, Wasser, Bewegung und Ziele. Lokaler Nährwert-Scanner (OCR). Optional Import des Lebensmittelkatalogs aus oops!. Kein Konto, keine Cloud.
-- Datenschutz: https://hshim10.github.io/R-K8/privacy-power.html
+- Datenschutz: https://acrazyapps.com/privacy-power.html
 
 ### Super Punchy Man
 - Genre: Cartoon-Action / Boxspiel (iOS)
 - Status: Bald erhältlich
 - Beschreibung: Vintage-Cartoon-Boxer verteidigt die Basis, heuert Verbündete an und upgradet Faust und Tempo. Lokale Einstellungen, kein Tracking.
-- Datenschutz: https://hshim10.github.io/R-K8/privacy-super-punchy-man.html
+- Datenschutz: https://acrazyapps.com/privacy-super-punchy-man.html
 
 ## Datenschutz-Prinzipien
 
