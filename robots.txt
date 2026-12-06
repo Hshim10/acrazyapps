@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hshim10.github.io/R-K8/sitemap.xml
